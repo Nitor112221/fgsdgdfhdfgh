@@ -45,7 +45,7 @@ def create_circulation(type_circulation: str):
 
     id_circulation = database_manager.DatabaseManager().create_circulation(type_circulation)
     threading.Thread(target=core.generate_circulation, args=(id_circulation, type_circulation)).start()
-    return jsonify(id_circulation), 200
+    return jsonify([id_circulation]), 200
 
 
 @api.route('/check_exist_circulation/<int:id_circulation>')

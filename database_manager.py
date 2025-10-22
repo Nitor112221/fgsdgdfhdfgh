@@ -1,3 +1,4 @@
+import pathlib
 import threading
 import sqlite3
 import os
@@ -49,7 +50,16 @@ class DatabaseManager(metaclass=SingletonMeta):
         self._connection.commit()
 
     def get_all_circulation(self):
-        return self.cursor.execute("""SELECT * FROM circulation""").fetchall()
+        data = self.cursor.execute("""SELECT * FROM circulation""").fetchall()
+        new_data = []
+        for i in data:
+            with pathlib.Path('sequence/{}.txt'.format(i[0])).open('r') as file:
+                data_x = file.read()
+            data_x = list(map(int, data_x.split()))
+            new_data.append([*i, data_x])
+
+        return new_data
+
 
     def get_by_id(self, id_circulation):
         data = self.cursor.execute("""SELECT * FROM circulation WHERE id = ?""", (id_circulation, )).fetchone()

@@ -1,0 +1,252 @@
+ <!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Провести тираж</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --yellow-dark: #e6b800;       /* основной насыщенный жёлтый */
+      --yellow-hover: #ffd84d;      /* при наведении */
+      --yellow-light: #ffeb99;      /* акцент и заголовки */
+      --gray-bg: #1d1c21;           /* фон страницы */
+      --gray-panel: #27252d;        /* фон панелей */
+      --gray-border: #3a3842;       /* линии и обводки */
+      --text-main: #e5e5e5;         /* основной текст */
+      --text-muted: #a1a1a1;        /* вторичный текст */
+    }
+
+    body {
+      background-color: var(--gray-bg);
+      color: var(--text-main);
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    /* Навигация */
+    .navbar {
+      background-color: var(--gray-panel);
+      border-bottom: 1px solid var(--gray-border);
+    }
+
+    .navbar-brand {
+      color: var(--yellow-light) !important;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    .nav-link {
+      color: var(--text-muted) !important;
+      transition: color 0.2s ease;
+    }
+
+    .nav-link.active {
+      color: var(--yellow-light) !important;
+      border-bottom: 2px solid var(--yellow-light);
+    }
+
+    .nav-link:hover {
+      color: var(--yellow-hover) !important;
+    }
+
+    /* Кнопки */
+    .btn-yellow {
+      background-color: var(--yellow-dark);
+      color: #222;
+      font-weight: 600;
+      transition: all 0.25s ease;
+      border: none;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(230, 184, 0, 0.35);
+    }
+
+    .btn-yellow:hover,
+    .btn-yellow:focus {
+      background-color: var(--yellow-hover);
+      box-shadow: 0 3px 10px rgba(255, 216, 77, 0.45);
+      color: #000;
+    }
+
+    /* Выпадающий список */
+    .form-select {
+      background-color: var(--gray-panel);
+      color: var(--text-main);
+      border: 1px solid var(--gray-border);
+    }
+
+    .form-select:focus {
+      box-shadow: 0 0 0 0.2rem rgba(255, 216, 77, 0.25);
+      border-color: var(--yellow-hover);
+    }
+
+    /* Спиннер */
+    .loading-spinner {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 200px;
+    }
+
+    /* Матрица */
+    .matrix {
+      display: grid;
+      gap: 5px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .matrix-cell {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border: 1px solid var(--gray-border);
+      border-radius: 6px;
+      font-weight: 500;
+      color: var(--text-main);
+      background-color: var(--gray-panel);
+    }
+
+    .matrix-cell:hover {
+      background-color: var(--gray-panel);
+      color: var(--text-main);
+    }
+
+    .action-buttons {
+      margin-top: 30px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeIn 0.6s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    h3, h4 {
+      color: var(--yellow-light);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Навигация -->
+  <nav class="navbar p-3">
+    <div class="container-fluid">
+      <span class="navbar-brand mb-0 h1">ЛОГОТИП</span>
+      <ul class="nav nav-underline">
+        <li class="nav-item"><a class="nav-link active" href="#">Провести тираж</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Демонстрация работы</a></li>
+        <li class="nav-item"><a class="nav-link" href="/history">История тиражей</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Основной контент -->
+  <div class="container text-center mt-5">
+
+    <h3 class="mb-4">Создать тираж</h3>
+
+
+    <!-- Выбор типа -->
+    <div class="mb-4">
+      <select id="drawType" class="form-select w-50 mx-auto">
+        <option value="NONE" selected disabled>Выберите тип тиража</option>
+        <option value="«Русское лото»">Русское лото</option>
+        <option value="Спортлото «4 из 20»">Спортлото  4 из 20</option>
+        <option value="Спортлото «6 из 45»">Спортлото 6 из 45</option>
+        <option value="Спортлото «7 из 49»">Спортлото 7 из 49</option>
+      </select>
+    </div>
+
+    <!-- Кнопка -->
+    <button class="btn btn-yellow px-5 py-2" onclick="startDraw()">ПРОВЕСТИ ТИРАЖ</button>
+
+    <!-- Блок результата -->
+    <div id="result" class="mt-5"></div>
+
+  </div>
+
+  <script>
+    var idLastGenerated = 1;
+    async function subscribe(x) {
+      let response = await fetch(x);
+
+      if (response.status == 502) {
+        await subscribe(x);
+      } else if (response.status != 200) {
+        // Reconnect in one second
+        await new Promise(resolve => setTimeout(resolve, 1000));
+        await subscribe(x);
+      }
+    }
+
+    async function startDraw() {
+      const typeSelect = document.getElementById("drawType");
+      const type = typeSelect.value;
+      const result = document.getElementById("result");
+
+      if (type == "NONE") {
+        alert("Пожалуйста, выберите тип тиража!");
+        return;
+      }
+
+      result.innerHTML = `
+        <div class="loading-spinner">
+          <div class="spinner-border text-warning" role="status"></div>
+        </div>
+      `;
+      const id = await generateDraw(type);
+      await subscribe(`/check_exist_circulation/${id}`);
+      response = await fetch(`/get_sequence_by_id/${id}`);
+      var numbers = await response.json();
+      renderMatrix(numbers, type);
+    }
+
+    async function generateDraw(type) {
+      var responce = await fetch(`/create_circulation/${type}`);
+      if (responce.ok) {
+        idLastGenerated = await responce.json();
+        console.log(responce.json())
+        return idLastGenerated;
+      }
+      else console.log("ОШЫБКА 2");
+    }
+
+    function renderMatrix(numbers, type) {
+      const result = document.getElementById("result");
+      const title = type;
+      cols = Math.floor(Math.sqrt(numbers.length));
+      if (numbers.length <= 14) cols = numbers.length;
+      result.innerHTML = `
+        <div class="fade-in">
+          <h4 class="mb-3">${title}</h4>
+          <div class="matrix" style="grid-template-columns: repeat(${cols}, auto);">
+            ${numbers.map(num => `<div class='matrix-cell'>${num}</div>`).join("")}
+          </div>
+          <div class="action-buttons fade-in">
+            <a href=/download/${idLastGenerated}>
+            <button class="btn btn-yellow px-4 py-2" onclick="downloadFile()">СКАЧАТЬ ФАЙЛ</button>
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    function downloadFile() {
+      DomainNow = window.location.hostname;
+    }
+
+  </script>
+</body>
+</html>
