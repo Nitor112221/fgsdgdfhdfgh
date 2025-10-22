@@ -19,8 +19,13 @@ def index():
 
 
 @app.route('/history')
-def index_history():
+def history():
     return render_template("h_index.html")
+
+
+@app.route('/demo')
+def demo():
+    return render_template("demo.html")
 
 
 if __name__ == '__main__':

@@ -21,24 +21,29 @@
     color: var(--text-main);
     font-family: "Segoe UI", sans-serif;
   }
-
   .navbar {
-    background-color: #27252d;
-    border-bottom: 1px solid var(--gray-divider);
+      background-color: var(--gray-panel);
+      border-bottom: 1px solid var(--gray-border);
   }
 
   .navbar-brand {
     color: var(--yellow-light) !important;
     font-weight: 600;
+    letter-spacing: 1px;
   }
 
   .nav-link {
     color: var(--text-muted) !important;
+    transition: color 0.2s ease;
   }
 
   .nav-link.active {
     color: var(--yellow-light) !important;
     border-bottom: 2px solid var(--yellow-light);
+  }
+
+  .nav-link:hover {
+    color: var(--yellow-hover) !important;
   }
 
   .draw {
@@ -122,7 +127,7 @@
       <span class="navbar-brand mb-0 h1">ЛОГОТИП</span>
       <ul class="nav nav-underline">
         <li class="nav-item"><a class="nav-link" href="/">Провести тираж</a></li>
-        <li class="nav-item"><a class="nav-link" href="#">Демонстрация работы</a></li>
+        <li class="nav-item"><a class="nav-link" href="/demo">Демонстрация работы</a></li>
         <li class="nav-item"><a class="nav-link active" href="/history">История тиражей</a></li>
       </ul>
     </div>
@@ -134,8 +139,8 @@
 </div>
 
 <script>
-document.addEventListener("DOMContentLoaded", ()=>{
-  const draws = getDrawHistory();
+document.addEventListener("DOMContentLoaded", async ()=>{
+  const draws = await getDrawHistory();
   renderDrawList(draws);
 });
 
@@ -148,25 +153,29 @@ async function getDrawHistory(){
 function renderDrawList(draws){
   const container=document.getElementById("draw-history");
   container.innerHTML="";
-  draws.forEach((draw)=>{
-    var cols=Math.floor(Math.sqrt(numbers.length));
+  draws.reverse();
+  draws.forEach((draw,index)=>{
+    var cols=Math.floor(Math.sqrt(draw[3].length));
     if (cols > 14) cols = 14;
+    if (draw[3].length <= 14) cols = draw[3].length;
     const html=`
       <div class="draw">
         <div class="draw-header" onclick="toggleDetails(${index})">
           <div>
-            <p class="fw-semibold">Тираж №${draw.id}</p>
+            <p class="fw-semibold">Тираж №${draw[0]}</p>
           </div>
           <span id="arrow-${index}" class="arrow">▼</span>
         </div>
         <div id="details-${index}" class="draw-details">
           <div class="draw-divider"></div>
-          <p><strong>Дата:</strong> ${draw.date}</p>
+          <p><strong>Дата:</strong> ${draw[2]}</p>
           <div class="draw-matrix" style="grid-template-columns: repeat(${cols}, auto);">
-            ${draw.numbers.map(n=>`<div class='matrix-cell'>${n}</div>`).join('')}
+            ${draw[3].map(n=>`<div class='matrix-cell'>${n}</div>`).join('')}
           </div>
-          <button class="btn-yellow" onclick="downloadReport(${draw.id})">Скачать</button>
-        </div>
+          <a href=/download/${draw[0]} download>
+          <button class="btn-yellow" ">Скачать</button>
+          </a>
+          </div>
         <div class="draw-divider"></div>
       </div>
     `;
@@ -189,7 +198,6 @@ function toggleDetails(id){
 }
 
 function downloadReport(id){
-  alert(`Функция скачивания файла тиража №${id} пока не реализована.`);
 }
 </script>
 </body>
