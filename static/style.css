@@ -1,0 +1,184 @@
+:root {
+      --yellow-dark: #e6b800;       /* основной насыщенный жёлтый */
+      --yellow-hover: #ffd84d;      /* при наведении */
+      --yellow-light: #ffeb99;      /* акцент и заголовки */
+      --gray-bg: #1d1c21;           /* фон страницы */
+      --gray-panel: #27252d;        /* фон панелей */
+      --gray-border: #3a3842;       /* линии и обводки */
+      --text-main: #e5e5e5;         /* основной текст */
+      --gray-divider: #3a3842;
+      --text-muted: #a1a1a1;        /* вторичный текст */
+    }
+
+    body {
+      background-color: var(--gray-bg);
+      color: var(--text-main);
+      font-family: "Segoe UI", sans-serif;
+    }
+
+    /* Навигация */
+    .navbar {
+      background-color: var(--gray-panel);
+      border-bottom: 1px solid var(--gray-border);
+    }
+
+    .navbar-brand {
+      color: var(--yellow-light) !important;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    .nav-link {
+      color: var(--text-muted) !important;
+      transition: color 0.2s ease;
+    }
+
+    .nav-link.active {
+      color: var(--yellow-light) !important;
+      border-bottom: 2px solid var(--yellow-light);
+    }
+
+    .nav-link:hover {
+      color: var(--yellow-hover) !important;
+    }
+
+    /* Кнопки */
+    .btn-yellow {
+      background-color: var(--yellow-dark);
+      color: #222;
+      font-weight: 600;
+      transition: all 0.25s ease;
+      border: none;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(230, 184, 0, 0.35);
+    }
+
+    .btn-yellow:hover,
+    .btn-yellow:focus {
+      background-color: var(--yellow-hover);
+      box-shadow: 0 3px 10px rgba(255, 216, 77, 0.45);
+      color: #000;
+    }
+
+    /* Выпадающий список */
+    .form-select {
+      background-color: var(--gray-panel);
+      color: var(--text-main);
+      border: 1px solid var(--gray-border);
+    }
+
+    .form-select:focus {
+      box-shadow: 0 0 0 0.2rem rgba(255, 216, 77, 0.25);
+      border-color: var(--yellow-hover);
+    }
+
+    /* Спиннер */
+    .loading-spinner {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 200px;
+    }
+
+    /* Матрица */
+    .matrix {
+      display: grid;
+      gap: 5px;
+      justify-content: center;
+      margin-top: 20px;
+    }
+
+    .matrix-cell {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border: 1px solid var(--gray-border);
+      border-radius: 6px;
+      font-weight: 500;
+      color: var(--text-main);
+      background-color: var(--gray-panel);
+    }
+
+    .matrix-cell:hover {
+      background-color: var(--gray-panel);
+      color: var(--text-main);
+    }
+
+    .action-buttons {
+      margin-top: 30px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeIn 0.6s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    h3, h4 {
+      color: var(--yellow-light);
+    }
+
+.draw {
+    padding: 12px 0;
+  }
+
+  .draw-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+  }
+
+  .draw-type {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  .draw-divider {
+    height: 2px;
+    background-color: var(--gray-divider);
+    margin: 10px 0;
+    border-radius: 1px;
+  }
+
+  .draw-matrix {
+    display: grid;
+    gap: 6px;
+    justify-content: center;
+    margin-top: 8px;
+  }
+
+  .matrix-cell {
+    width: 70px;
+    height: 70px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid var(--gray-divider);
+    border-radius: 6px;
+    font-weight: 500;
+    color: var(--text-main);
+    background-color: #27252d;
+  }
+
+  .draw-details { display: none; }
+  .arrow {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    transition: transform 0.3s ease;
+  }
+  .arrow.open {
+    transform: rotate(180deg);
+    color: var(--yellow-light);
+  }
