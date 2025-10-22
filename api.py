@@ -22,15 +22,16 @@ def get_circulation_by_id(id_circulation: int):
     data = database_manager.DatabaseManager().get_by_id(id_circulation)
     if data is None:
         return abort(404)
+
     return jsonify(data), 200
 
 
 @api.route('/get_sequence_by_id/<int:id_circulation>')
 def get_sequence_by_id(id_circulation):
-    if not os.path.exists('data/{}.txt'.format(id_circulation)):
+    if not os.path.exists('sequence/{}.txt'.format(id_circulation)):
         return abort(404)
 
-    with pathlib.Path('data/{}.txt'.format(id_circulation)).open('r') as file:
+    with pathlib.Path('sequence/{}.txt'.format(id_circulation)).open('r') as file:
         data = file.read()
 
     data = list(map(int, data.split()))
@@ -53,7 +54,8 @@ def check_exist_circulation(id_circulation):
     if result is None:
         return abort(404)
 
-    if os.path.exists('data/{}.txt'.format(id_circulation)):
+    # проверка на то, что последовательность сгенерирована
+    if os.path.exists('sequence/{}.txt'.format(id_circulation)):
         return flask.Response(status=200)
 
     return flask.Response(status=202)
